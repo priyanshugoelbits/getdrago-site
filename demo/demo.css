@@ -1,0 +1,133 @@
+:root {
+  --ink: #23172f;
+  --muted: #5b5068;
+  --paper: #f5f3fa;
+  --card: #ffffff;
+  --plum: #4a2161;
+  --saffron: #f5a300;
+  --leaf: #1f6b4a;
+  --alert: #a3232c;
+  --line: #ddd6e8;
+  --latin: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--latin);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+/* Each script: Apple's face, then Windows', then Noto (Android). drago.js sets lang on <html>.
+   "Kannada Sangam MN" is left out: Chrome broke words in half with it. */
+:lang(en) { font-family: var(--latin); }
+:lang(hi), :lang(mr) { font-family: "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", var(--latin); }
+:lang(bn) { font-family: "Kohinoor Bangla", "Nirmala UI", "Noto Sans Bengali", var(--latin); }
+:lang(te) { font-family: "Kohinoor Telugu", "Nirmala UI", "Noto Sans Telugu", var(--latin); }
+:lang(ta) { font-family: "Tamil Sangam MN", "Nirmala UI", "Noto Sans Tamil", var(--latin); }
+:lang(gu) { font-family: "Kohinoor Gujarati", "Nirmala UI", "Noto Sans Gujarati", var(--latin); }
+:lang(kn) { font-family: "Noto Sans Kannada", "Nirmala UI", var(--latin); }
+
+h2 { font-size: 1.15rem; line-height: 1.45; margin: 0 0 .5rem; }
+p { margin: 0 0 .6rem; text-wrap: pretty; }
+a { color: var(--plum); text-underline-offset: .2em; }
+.tap { display: inline-flex; align-items: center; min-height: 44px; }
+
+.demo-strip { background: var(--ink); color: #fff; text-align: center; font-size: .875rem; padding: 0 1rem; }
+.demo-strip a { color: #ffd36b; display: inline-flex; align-items: center; min-height: 44px; }
+.demo-strip :focus-visible, footer :focus-visible { outline-color: #ffd36b; outline-offset: -4px; }
+
+.langs {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; padding: .5rem .75rem;
+  background: var(--card); border-bottom: 1px solid var(--line);
+}
+.langs button { flex: 0 0 auto; min-width: 4.5rem; padding: .25rem .8rem; background: #fff; color: var(--plum); border: 1px solid #8d819c; border-radius: 999px; }
+.langs button[aria-pressed="true"] { background: var(--plum); color: #fff; border-color: var(--plum); }
+
+.top {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  background: var(--plum); color: #fff; padding: .75rem max(1rem, calc((100% - 1100px) / 2));
+}
+.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.35rem; }
+.top .brand svg { width: 2rem; height: 2rem; background: #fff; border-radius: 50%; padding: 3px; }
+.cart b { display: inline-block; min-width: 1.7em; text-align: center; background: var(--saffron); color: var(--ink); border-radius: 1em; }
+
+main { max-width: 1132px; margin: 0 auto; padding: 1rem; }
+section { margin-bottom: 1.25rem; }
+
+.banner { background: var(--saffron); border-radius: 14px; padding: clamp(1.1rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem); }
+.banner p:last-child { margin: 0; }
+.big { font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.45; }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.25rem; min-width: 0; }
+
+label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; }
+input, textarea {
+  font: inherit; color: inherit; border: 1px solid #8d819c; border-radius: 8px;
+  padding: .6rem .75rem; min-height: 44px; min-width: 0;
+}
+input { flex: 1 1 10rem; max-width: 18rem; }
+textarea { width: 100%; resize: vertical; margin-bottom: .6rem; }
+.pincode .ok { margin: .6rem 0 0; }
+
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.card { display: flex; flex-direction: column; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 1.1rem 1.1rem; overflow: hidden; }
+.art { display: block; width: calc(100% + 2.2rem); max-width: none; height: auto; margin: 0 -1.1rem 1rem; }
+.is-sold .art { filter: grayscale(.75); opacity: .7; }
+.card h2 { margin-bottom: .15rem; }
+.price { font-size: 1.4rem; font-weight: 700; line-height: 1.4; margin-bottom: .5rem; font-variant-numeric: tabular-nums; }
+.badge { align-self: flex-start; font-weight: 700; font-size: .9rem; border-radius: 6px; padding: .15rem .6rem; }
+.low { background: #fdebd0; color: #8a3b00; }
+.sold { background: #ece9f0; color: var(--muted); }
+.small { font-size: .875rem; color: var(--muted); }
+.ok { color: var(--leaf); font-weight: 600; }
+.total { font-size: 1.15rem; font-weight: 700; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: .5rem; }
+button, .button {
+  display: inline-flex; align-items: center; justify-content: center; flex: 1 1 8rem;
+  min-height: 44px; max-width: 100%; padding: .5rem .9rem; border: 2px solid transparent; border-radius: 8px;
+  font: inherit; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none;
+  white-space: normal; cursor: pointer; transition: filter .15s, transform .15s;
+}
+.row button { flex: 0 0 4rem; }
+.primary { background: var(--saffron); color: var(--ink); }
+.secondary { background: var(--plum); color: #fff; }
+.ghost { background: #fff; color: var(--plum); border-color: var(--plum); }
+.link { background: none; color: var(--plum); text-decoration: underline; flex-basis: 100%; }
+button:hover, .button:hover { filter: brightness(1.08); }
+button:active, .button:active { transform: translateY(1px); }
+:focus-visible { outline: 3px solid #1a5fd0; outline-offset: 2px; }
+
+.columns { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.phone { background: #e9e4f1; }
+.bubble { background: #fff; border-radius: 4px 16px 16px 16px; padding: .65rem .85rem; box-shadow: 0 1px 2px rgba(35, 23, 47, .18); max-width: 95%; }
+
+#returns ul { padding-left: 1.2rem; }
+#returns button { flex: none; }
+
+/* The bottom padding keeps the language picker clear of the last lines. */
+footer p { max-width: 42rem; }
+footer { background: var(--ink); color: #fff; padding: 1.5rem max(1rem, calc((100% - 1100px) / 2)) 5rem; }
+footer .small { color: #cfc6da; }
+.warn { font-weight: 700; color: #ffd36b; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  .langs, .demo-strip, .pincode { display: none; }
+  .top, footer { background: none; color: inherit; }
+  footer .small, .warn { color: inherit; }
+  .card, .panel { break-inside: avoid; }
+}

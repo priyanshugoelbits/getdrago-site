@@ -1,0 +1,254 @@
+:root {
+  --board: #ffc91f;
+  --indigo: #1c1b4b;
+  --price: #a10f2b;
+  --white: #ffffff;
+  --mist: #eef0f7;
+  --muted: #55547a;
+
+  --latin: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--indigo);
+  font-family: var(--latin);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* Each script: the device's own face first, then the Noto Sans face by name.
+   Kannada skips "Kannada Sangam MN": its bold is too light, and Chrome broke words in half with it. */
+:lang(en) { font-family: var(--latin); }
+:lang(hi), :lang(mr) { font-family: "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", var(--latin); }
+:lang(bn) { font-family: "Kohinoor Bangla", "Nirmala UI", "Noto Sans Bengali", var(--latin); }
+:lang(te) { font-family: "Kohinoor Telugu", "Nirmala UI", "Noto Sans Telugu", var(--latin); }
+:lang(ta) { font-family: "Tamil Sangam MN", "Nirmala UI", "Noto Sans Tamil", var(--latin); }
+:lang(gu) { font-family: "Kohinoor Gujarati", "Nirmala UI", "Noto Sans Gujarati", var(--latin); }
+:lang(kn) { font-family: "Noto Sans Kannada", "Nirmala UI", var(--latin); }
+
+h1, h2, h3, p, ol, ul, dl, dd, table { margin: 0; padding: 0; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+p, dd, li { text-wrap: pretty; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 4px; }
+
+/* A link that stands alone gets a full-size target; the underline stays on the words. */
+.tap, .masthead nav a, footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.wrap { max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+.skip { position: absolute; z-index: 1; left: var(--gutter); top: -5rem; background: var(--white); padding: 0.6rem 1rem; }
+.skip:focus { top: 0.5rem; }
+
+/* Opening: the board */
+.board { background: var(--board); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+.masthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 2rem; padding-block: 1.25rem; }
+.name { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+.masthead nav { display: flex; gap: 1.5rem; }
+.masthead-bar .name { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* The name in eight scripts. Still by default; wordmark.js adds .live and writes it out. */
+.board .masthead { padding-block: 0.6rem 0.25rem; }
+.brand { display: flex; align-items: baseline; gap: 0.5rem; }
+.ink { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; }
+.word { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; line-height: 1.6; white-space: nowrap; }
+.word.on { font-size: clamp(2.125rem, 3.4vw, 2.625rem); font-weight: 700; }
+.pen { display: none; }
+
+/* Every spelling shares one grid cell, so the box always fits the widest and tallest. */
+.live .ink { display: grid; justify-items: start; }
+.live .word { grid-area: 1 / 1; font-size: clamp(2.125rem, 3.4vw, 2.625rem); font-weight: 700; visibility: hidden; }
+.live .word.on { visibility: visible; }
+.live .word.out { opacity: 0; transition: opacity 0.28s; }
+.live .pen { display: block; position: absolute; left: 0; top: -1.5rem; width: 1.5rem; height: 1.5rem; fill: currentColor; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.live .pen.down { opacity: 1; }
+
+/* Before wordmark.js has run, hold the same box it will use, so nothing moves when the writing starts. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ink { display: grid; justify-items: start; }
+  .word { grid-area: 1 / 1; font-size: clamp(2.125rem, 3.4vw, 2.625rem); font-weight: 700; }
+  .word:not(.on) { visibility: hidden; }
+}
+
+.still { align-self: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; cursor: pointer; }
+.still::before { content: ""; display: block; width: 0.625rem; height: 0.75rem; margin: auto; border: solid currentColor; border-width: 0 3px; }
+.still.paused::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+.pitch { display: grid; gap: 1.75rem 4rem; padding-block: clamp(0.5rem, 2vw, 1.5rem) clamp(2.25rem, 4vw, 3rem); }
+.pitch h1 { font-size: clamp(1.875rem, 9.2vw, 2.125rem); font-weight: 800; letter-spacing: -0.025em; word-spacing: 0.05em; line-height: 1.08; }
+.pitch p { margin-top: 1rem; max-width: 34rem; font-size: 1.1875rem; line-height: 1.5; }
+
+/* One shop screen in two languages, set in real text from the demo shop. */
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; max-width: 30rem; }
+.shot {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  background: var(--white); border: 2px solid var(--indigo); border-radius: 10px;
+  font-size: 0.875rem; line-height: 1.45; text-decoration: none;
+}
+.shot:hover { background: var(--mist); }
+.shot-offer { min-height: 3.9em; padding: 0.4rem 0.75rem; font-weight: 600; font-size: 0.8125rem; text-wrap: balance; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot-body { display: flex; flex-direction: column; flex: 1; padding: 0.65rem 0.75rem 0.75rem; }
+.shot-name { font-weight: 600; line-height: 1.3; }
+.shot-price { font-size: 1.375rem; line-height: 1.4; }
+.shot-tax { color: var(--muted); font-size: 0.8125rem; margin-bottom: 0.6rem; text-wrap: balance; }
+.shot-add, .shot-buy { padding: 0.35rem 0.5rem; border: 2px solid var(--indigo); border-radius: 4px; font-weight: 600; text-align: center; }
+.shot-add { margin-top: auto; background: var(--indigo); color: var(--white); }
+.shot-buy { margin-top: 0.4rem; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.25rem; }
+.button {
+  display: inline-block;
+  background: var(--indigo);
+  color: var(--white);
+  font-weight: 650;
+  line-height: 1.5;
+  padding: 0.8rem 1.4rem;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.button:hover { background: #34337a; }
+.button:active { background: #000; }
+
+.lines { list-style: none; }
+.lines li { display: grid; grid-template-columns: 6.5rem 1fr; align-items: baseline; }
+.lines .lang { font-size: 0.9375rem; }
+.lines .say { font-size: clamp(1.3125rem, 3.05vw, 2.4375rem); font-weight: 600; line-height: 1.52; }
+.fixed { font-family: var(--latin); font-weight: 700; color: var(--price); font-variant-numeric: tabular-nums; }
+.lines .fixed { line-height: 1; }
+.lines-note { margin-top: 1.25rem; max-width: 40rem; }
+
+@media (min-width: 30rem) { .pitch h1 { font-size: clamp(2.25rem, 5vw, 4rem); } }
+@media (min-width: 44rem) { .pitch { grid-template-columns: 1fr minmax(0, 21rem); gap: 2rem; align-items: center; } }
+@media (min-width: 60rem) {
+  .pitch { gap: 4rem; grid-template-columns: 1fr minmax(0, 28rem); align-items: center; }
+  .lines-note { margin-left: 6.5rem; }
+}
+/* Fonts sit at different heights in their line. The label's tall line sets one baseline, so rows step evenly. */
+@media (min-width: 44rem) {
+  .lines li { --say: clamp(1.3125rem, 3.05vw, 2.4375rem); min-height: calc(var(--say) * 1.5); }
+  .lines .lang { line-height: calc(var(--say) * 2.2); margin-bottom: calc(var(--say) * -0.9); }
+  .lines .say { line-height: 1; }
+}
+@media (max-width: 40rem) {
+  .pitch p { font-size: 1.125rem; }
+  .lines li { grid-template-columns: 1fr; }
+  .lines li + li { margin-top: 0.7rem; }
+  .lines .lang { line-height: 1.3; }
+  .lines .say { line-height: 1.5; text-wrap: pretty; }
+}
+
+/* Everything after the board */
+.section { padding-block: var(--section); }
+.section.mist { background: var(--mist); }
+.section > .wrap > h2 { max-width: 42rem; }
+.measure { max-width: 42rem; }
+.lead { margin-top: 1rem; }
+.quiet { color: var(--muted); }
+
+.steps { list-style: none; counter-reset: step; display: grid; gap: 2.25rem 3rem; margin-top: 2.5rem; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+.steps p { margin-top: 0.5rem; max-width: 26rem; }
+@media (min-width: 52rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
+
+.facts { margin-top: 1.75rem; max-width: 46rem; }
+/* Wide screens: words on the left, what backs them up on the right, on the same two columns. */
+@media (min-width: 60rem) {
+  .why > .wrap, .proof-part { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 0 4rem; align-items: start; }
+  .why .facts { margin-top: 0; }
+  .evidence > .specimen, .evidence.tally { margin-top: 0.35rem; }
+}
+.facts p { font-size: clamp(1.125rem, 1.8vw, 1.3125rem); line-height: 1.5; }
+.facts p + p { margin-top: 1.35rem; }
+.facts .quiet { font-size: 1.0625rem; line-height: 1.6; margin-top: 2rem; }
+
+.proof-part { margin-top: 3rem; }
+.claim p { margin-top: 0.75rem; max-width: 42rem; }
+
+.specimen { margin: 1.75rem 0 0; max-width: 60rem; border: 2px solid var(--indigo); }
+.specimen .row { display: grid; gap: 0.15rem; padding: 0.9rem 1.25rem 1rem; }
+@media (max-width: 40rem) { .specimen .row { padding-inline: 1rem; } }
+.specimen .row + .row { border-top: 1px solid var(--indigo); }
+.specimen .text { font-size: clamp(1.125rem, 1.9vw, 1.375rem); line-height: 1.6; }
+.slot { display: inline-block; font-weight: 700; line-height: 1.3; padding: 0.14em 0.2em 0.06em; margin-left: 0.08em; }
+.slot.kept { background: var(--board); }
+.slot.broken { background: var(--price); color: var(--white); }
+.under code { font-family: inherit; font-size: inherit; font-weight: 700; }
+.under { max-width: 42rem; margin-top: 1rem; }
+
+.tally { margin-top: 1.75rem; max-width: 60rem; }
+.bar { display: flex; height: 2.5rem; gap: 3px; }
+.bar span:nth-child(1) { flex: 208; background: var(--indigo); }
+.bar span:nth-child(2) { flex: 197; background: #878bb0; }
+.bar span:nth-child(3) { flex: 15; background: var(--price); }
+.tally ul { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 2.25rem; }
+.tally li::before { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.5em; background: var(--key); }
+
+.judge { background: var(--board); padding-block: clamp(2.75rem, 6vw, 4.5rem); }
+.judge p { margin-top: 0.75rem; max-width: 38rem; font-size: 1.1875rem; line-height: 1.5; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 2.25rem; text-align: left; }
+th, td { padding: 1.1rem 1.5rem 1.1rem 0; vertical-align: baseline; border-bottom: 1px solid #c3c5da; }
+thead th { font-weight: 400; color: var(--muted); padding-block: 0.5rem; border-bottom: 2px solid var(--indigo); }
+tbody th { font-size: 1.25rem; font-weight: 700; }
+.after-table .button { margin-top: 0.25rem; }
+@media (min-width: 52.01rem) {
+  thead th:nth-child(1) { width: 11%; } thead th:nth-child(2) { width: 19%; } thead th:nth-child(3) { width: 29%; } thead th:nth-child(4) { width: 24%; }
+}
+.amount, td:last-child { white-space: nowrap; }
+.amount b { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.02em; }
+.after-table { margin-top: 1.75rem; display: grid; gap: 1.25rem; max-width: 44rem; }
+@media (max-width: 52rem) {
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody, tbody th, td { display: block; }
+  tr { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding-block: 1.25rem; border-bottom: 1px solid #c3c5da; }
+  tbody tr:first-child { border-top: 2px solid var(--indigo); }
+  th, td { border: 0; padding: 0.1rem 0; }
+  td:not(.amount) { grid-column: 1 / -1; }
+}
+
+.questions { display: grid; gap: 2rem 4rem; margin-top: 2.25rem; }
+.questions dt { font-weight: 700; font-size: 1.125rem; line-height: 1.35; }
+.questions dd { margin-top: 0.4rem; max-width: 36rem; }
+@media (min-width: 52rem) { .questions { grid-template-columns: 1fr 1fr; } }
+
+footer { background: var(--indigo); color: var(--white); padding-block: 2.5rem; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2.5rem; }
+footer :focus-visible { outline-color: var(--board); }
+
+/* Privacy page */
+.plain { padding-block: clamp(2rem, 5vw, 3.5rem) var(--section); }
+.plain h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; }
+.plain h2 { font-size: 1.3125rem; letter-spacing: -0.01em; margin-top: 2rem; }
+.plain p { margin-top: 0.6rem; max-width: 40rem; }
+.masthead-bar { background: var(--board); }
+.plain .actions { margin-top: 1.75rem; }
+.lost { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.lost > main { width: 100%; flex: 1; }
+
+@media print {
+  body { font-size: 11pt; }
+  .skip, .still, .pen, .masthead nav, .actions, .after-table .button { display: none !important; }
+  .board, .judge, .masthead-bar, footer, .section.mist { background: none; }
+  footer { color: inherit; border-top: 1px solid; }
+  .word { clip-path: none !important; opacity: 1 !important; }
+  .section, .judge { padding-block: 1.25rem; }
+  .slot, .bar span, .tally li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .lines li, .shots, .steps li, .specimen, .tally, tr, .questions > div { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

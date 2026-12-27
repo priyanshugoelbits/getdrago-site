@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title translate="no">Kesar Lane</title>
+  <meta name="theme-color" content="#4a2161">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo.css">
+  <script src="../drago.js" data-langs="hi,bn,mr,te,ta,gu,kn" data-base="translations/" defer></script>
+</head>
+<body>
+  <div class="demo-strip" lang="en" translate="no">Demo store &middot; <a href="../index.html">Back to Drago</a></div>
+
+  <div class="langs" role="group" aria-label="Language" lang="en" translate="no">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+    <button type="button" data-lang="bn" lang="bn" aria-pressed="false">বাংলা</button>
+    <button type="button" data-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+    <button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+    <button type="button" data-lang="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+    <button type="button" data-lang="gu" lang="gu" aria-pressed="false">ગુજરાતી</button>
+    <button type="button" data-lang="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+  </div>
+
+  <header class="top" lang="en" translate="no">
+    <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3c6 7 6 14 0 20-6-6-6-13 0-20z" fill="#f5a300"/><path d="M4 14c8 0 12 5 12 13C8 27 4 22 4 14zm24 0c0 8-4 13-12 13 0-8 4-13 12-13z" fill="#d9480f"/></svg>Kesar Lane</span>
+    <span class="cart" role="status">Cart <b id="cart-count">0</b></span>
+  </header>
+
+  <main>
+    <section class="banner">
+      <p class="big">Free delivery on orders above ₹499</p>
+      <p>Orders placed before 2 pm are dispatched the same day.</p>
+      <p>Diwali Sale is live! Get up to 50% off on festive wear. Offer valid till midnight.</p>
+    </section>
+
+    <section class="pincode panel">
+      <form id="pincode-form">
+        <label for="pincode">Enter your pincode to check the delivery date</label>
+        <div class="row">
+          <input id="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" required translate="no">
+          <button type="submit" class="primary" aria-label="Enter your pincode to check the delivery date"><span translate="no">&rarr;</span></button>
+        </div>
+      </form>
+      <p class="ok" id="pincode-result" role="status" hidden>Cash on delivery is available for this pincode.</p>
+    </section>
+
+    <section class="grid">
+        <article class="card">
+          <img class="art" src="art/kurta.svg" alt="Indigo Cotton Kurta" lang="en" translate="no" width="400" height="300">
+          <h2 lang="en" translate="no">Indigo Cotton Kurta</h2>
+          <p class="price" translate="no">₹899</p>
+          <p>Handwoven from 100% cotton, this kurta stays cool and breathable through long summer days.</p>
+          <p class="small">Machine wash cold with similar colours. Do not bleach. Dry in shade to keep the colour bright.</p>
+          <p class="small">The fabric may shrink slightly after the first wash, so we recommend choosing one size up.</p>
+          <p class="small">Price inclusive of all taxes</p>
+          <p><a class="tap" href="#returns">Size guide</a></p>
+          <div class="actions">
+            <button type="button" class="primary" data-add>Add to cart</button>
+            <a class="button secondary" href="#checkout">Buy now</a>
+            <button type="button" class="link">Save for later</button>
+          </div>
+        </article>
+        <article class="card">
+          <img class="art" src="art/ghee.svg" alt="A2 Cow Ghee" lang="en" translate="no" width="400" height="300">
+          <h2 lang="en" translate="no">A2 Cow Ghee</h2>
+          <p class="price" translate="no">₹649</p>
+          <p class="badge low">Only 3 left in stock</p>
+          <p>Made from A2 cow milk, our ghee is slow-cooked the traditional way for a rich, nutty aroma.</p>
+          <p class="small">Price inclusive of all taxes</p>
+          <div class="actions">
+            <button type="button" class="primary" data-add>Add to cart</button>
+            <a class="button secondary" href="#checkout">Buy now</a>
+            <button type="button" class="link">Save for later</button>
+          </div>
+        </article>
+        <article class="card">
+          <img class="art" src="art/cooker.svg" alt="Steel Pressure Cooker 3 L" lang="en" translate="no" width="400" height="300">
+          <h2 lang="en" translate="no">Steel Pressure Cooker 3 L</h2>
+          <p class="price" translate="no">₹1,499</p>
+          <p>This 3-litre pressure cooker works on gas and induction stoves and comes with a 5-year warranty.</p>
+          <p class="small">Price inclusive of all taxes</p>
+          <div class="actions">
+            <button type="button" class="primary" data-add>Add to cart</button>
+            <a class="button secondary" href="#checkout">Buy now</a>
+            <button type="button" class="link">Save for later</button>
+          </div>
+        </article>
+        <article class="card">
+          <img class="art" src="art/daypack.svg" alt="Daypack 15" lang="en" translate="no" width="400" height="300">
+          <h2 lang="en" translate="no">Daypack 15</h2>
+          <p class="price" translate="no">₹1,199</p>
+          <p>A lightweight backpack with a padded laptop sleeve that fits screens up to 15.6 inches.</p>
+          <p class="small">Price inclusive of all taxes</p>
+          <div class="actions">
+            <button type="button" class="primary" data-add>Add to cart</button>
+            <a class="button secondary" href="#checkout">Buy now</a>
+            <button type="button" class="link">Save for later</button>
+          </div>
+        </article>
+        <article class="card is-sold">
+          <img class="art" src="art/shoes.svg" alt="Stride Running Shoes" lang="en" translate="no" width="400" height="300">
+          <h2 lang="en" translate="no">Stride Running Shoes</h2>
+          <p class="price" translate="no">₹1,799</p>
+          <p class="badge sold">Sold out</p>
+          <p>These running shoes have a cushioned sole that absorbs impact, so your knees take less strain.</p>
+          <p class="small">Price inclusive of all taxes</p>
+          <div class="actions">
+            <button type="button" class="ghost">Notify me when this is back in stock</button>
+          </div>
+        </article>
+        <article class="card">
+          <img class="art" src="art/bowl.svg" alt="Jaipur Blue Bowl" lang="en" translate="no" width="400" height="300">
+          <h2 lang="en" translate="no">Jaipur Blue Bowl</h2>
+          <p class="price" translate="no">₹449</p>
+          <p>Each piece is hand-painted by artisans in Jaipur, so small variations in colour and pattern are natural.</p>
+          <p class="small">Price inclusive of all taxes</p>
+          <div class="actions">
+            <button type="button" class="primary" data-add>Add to cart</button>
+            <a class="button secondary" href="#checkout">Buy now</a>
+            <button type="button" class="link">Save for later</button>
+          </div>
+        </article>
+    </section>
+
+    <section class="columns">
+      <div class="panel" id="checkout">
+        <h2>Delivery address</h2>
+        <textarea rows="3" aria-label="Delivery address" autocomplete="street-address"></textarea>
+        <p class="ok">You saved ₹120 on this order!</p>
+        <p class="total">Your order total is ₹1,499, including GST.</p>
+        <p>Pay using UPI, debit or credit card, net banking or wallets.</p>
+        <p class="small">A cash handling fee of ₹30 applies to cash on delivery orders.</p>
+        <div class="actions">
+          <button type="button" class="secondary">Apply coupon</button>
+          <button type="button" class="primary">Proceed to payment</button>
+        </div>
+      </div>
+
+      <div class="panel phone">
+        <h2>Track order</h2>
+        <p class="bubble">Good news! Your order has been shipped and will reach you by 02/01/2027.</p>
+        <p class="bubble">Your package is out for delivery today. Please keep your phone reachable.</p>
+        <p class="bubble">Your OTP for delivery is 4821. Share it with the delivery partner only when you receive the package.</p>
+        <div class="actions">
+          <button type="button" class="secondary">Track order</button>
+          <button type="button" class="link">Cancel order</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="returns">
+      <h2>Easy returns within 7 days of delivery.</h2>
+      <ul>
+        <li>Items must be unused, unwashed and returned with all original tags attached.</li>
+        <li>Refunds are credited to your original payment method within 5–7 working days after we receive the item.</li>
+        <li>For cash on delivery orders, the refund will be sent to your bank account or as store credit.</li>
+        <li>Innerwear, cosmetics and personalised items cannot be returned for hygiene reasons.</li>
+        <li>If you received a damaged or wrong item, send us a photo within 48 hours and we'll replace it free of cost.</li>
+      </ul>
+      <button type="button" class="secondary">Request a return</button>
+    </section>
+  </main>
+
+  <footer>
+    <p class="warn">We never ask for your bank PIN, OTP or card details over a call.</p>
+    <p>Thank you for shopping with Kesar Lane. Use code THANKYOU10 for 10% off your next order.</p>
+    <p class="small">Reply STOP to stop receiving offers on WhatsApp.</p>
+    <p class="brand" lang="en" translate="no">Kesar Lane</p>
+  </footer>
+
+  <script>
+    (function () {
+      var count = 0;
+      var languageButtons = document.querySelectorAll('.langs button');
+      languageButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          if (window.Drago) window.Drago.setLanguage(button.dataset.lang);
+        });
+      });
+      // This script runs before the deferred drago.js, so the first change is not missed.
+      document.addEventListener('drago:change', function (event) {
+        languageButtons.forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.dataset.lang === event.detail.language));
+        });
+      });
+      document.addEventListener('click', function (event) {
+        if (event.target.closest('[data-add]')) {
+          document.getElementById('cart-count').textContent = String(++count);
+        }
+      });
+      document.getElementById('pincode-form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        document.getElementById('pincode-result').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

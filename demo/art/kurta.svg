@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#e9e1f3"/>
+<g transform="translate(14 18) scale(.93)">
+<path d="M200 34c0-10 14-10 14-19 0-7-6-11-13-11s-12 4-12 10" fill="none" stroke="#8b6b45" stroke-width="4" stroke-linecap="round"/>
+<path d="M142 62l58-27 58 27" fill="none" stroke="#8b6b45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 48c-18 5-34 11-42 20-13 32-26 74-36 118l31 9 23-66c2 46-2 92-8 143h120c-6-51-10-97-8-143l23 66 31-9c-10-44-23-86-36-118-8-9-24-15-42-20-9 9-47 9-56 0z" fill="#3a3a86"/>
+<path d="M148 129c1-14 2-26 2-38-8 28-19 62-31 90l6 14zM252 129c-1-14-2-26-2-38 8 28 19 62 31 90l-6 14z" fill="#2b2b6b"/>
+<path d="M172 48c9 9 47 9 56 0l5 5c-10 14-56 14-66 0z" fill="#2b2b6b"/>
+<path d="M193 60h14v78l-7 8-7-8z" fill="#f3e7cf"/>
+<g fill="#c4562a"><circle cx="200" cy="74" r="2.6"/><circle cx="200" cy="92" r="2.6"/><circle cx="200" cy="110" r="2.6"/><circle cx="200" cy="128" r="2.6"/></g>
+<path d="M142 250l-2 22h120l-2-22z" fill="#f3e7cf"/>
+<path d="M98 170l-4 16 31 9 6-15zM302 170l4 16-31 9-6-15z" fill="#f3e7cf"/>
+<path d="M147 261l5-6 5 6-5 6zm16 0l5-6 5 6-5 6zm16 0l5-6 5 6-5 6zm16 0l5-6 5 6-5 6zm16 0l5-6 5 6-5 6zm16 0l5-6 5 6-5 6zm16 0l5-6 5 6-5 6z" fill="#c4562a"/>
+<g fill="#8f90cf"><path id="b" d="M166 100c4 3 4 8 0 12-4-4-4-9 0-12z"/><use href="#b" x="68"/><use href="#b" x="14" y="36"/><use href="#b" x="54" y="36"/><use href="#b" y="70"/><use href="#b" x="34" y="70"/><use href="#b" x="68" y="70"/><use href="#b" x="14" y="106"/><use href="#b" x="54" y="106"/><use href="#b" x="-4" y="136"/><use href="#b" x="34" y="136"/><use href="#b" x="72" y="136"/></g>
+<path d="M172 172c2 24 0 50-4 78M230 176c-2 24 0 48 3 74" fill="none" stroke="#2b2b6b" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+</svg>

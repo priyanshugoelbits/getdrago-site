@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Source of share.png. The text is live, so export it on a machine that has fonts for all seven scripts. -->
+  <rect width="1200" height="630" fill="#FFC91F"/>
+  <text x="60" y="204" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="208" font-weight="800" letter-spacing="-5" fill="#1C1B4B">Drago</text>
+  <text x="72" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="50" font-weight="600" letter-spacing="-0.6" fill="#1C1B4B">Turns your English website into Indian languages</text>
+  <path d="M72 346h1056" stroke="#1C1B4B" stroke-width="4"/>
+  <text x="74" y="458" xml:lang="hi" font-family="'Kohinoor Devanagari', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif" font-size="76" font-weight="700" fill="#1C1B4B">ड्रैगो</text>
+  <text x="346" y="458" xml:lang="bn" font-family="'Kohinoor Bangla', 'Nirmala UI', 'Noto Sans Bengali', sans-serif" font-size="76" font-weight="700" fill="#1C1B4B">ড্র্যাগো</text>
+  <text x="706" y="458" xml:lang="mr" font-family="'Kohinoor Devanagari', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif" font-size="76" font-weight="700" fill="#1C1B4B">ड्रॅगो</text>
+  <text x="975" y="458" xml:lang="te" font-family="'Kohinoor Telugu', 'Nirmala UI', 'Noto Sans Telugu', sans-serif" font-size="76" font-weight="700" fill="#1C1B4B">డ్రాగో</text>
+  <text x="67" y="574" xml:lang="ta" font-family="'Tamil Sangam MN', 'Nirmala UI', 'Noto Sans Tamil', sans-serif" font-size="76" font-weight="700" fill="#1C1B4B">டிராகோ</text>
+  <text x="532" y="574" xml:lang="gu" font-family="'Kohinoor Gujarati', 'Nirmala UI', 'Noto Sans Gujarati', sans-serif" font-size="76" font-weight="700" fill="#1C1B4B">ડ્રેગો</text>
+  <text x="831" y="574" xml:lang="kn" font-family="'Noto Sans Kannada', 'Nirmala UI', sans-serif" font-size="76" font-weight="700" fill="#1C1B4B">ಡ್ರ್ಯಾಗೋ</text>
+</svg>
